@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "provider": "siliconflow",
+  "base_url": "https://api.siliconflow.cn/v1",
+  "model": "deepseek-ai/DeepSeek-V3.2",
+  "started_at_utc": "2026-07-17T03:02:03.614789+00:00",
+  "completed_at_utc": "2026-07-17T03:02:07.904686+00:00",
+  "api_key": "REDACTED",
+  "response_preview": "大模型在股票量化分析中充当智能信息处理器，从海量非结构化数据中提取规律、生成策略因子并辅助决策。",
+  "usage": {
+    "prompt_tokens": 17,
+    "completion_tokens": 29,
+    "total_tokens": 46,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 17
+  }
+}
