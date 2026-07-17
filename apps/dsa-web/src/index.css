@@ -135,6 +135,14 @@
   /* Shell Sidebar Custom */
   --shell-sidebar-border: hsl(182 73% 31% / 0.36);
 
+  /* Visual background */
+  --visual-background-default-image: url('/brand/background-light.png');
+  --visual-background-overlay: hsl(210 34% 98%);
+  --visual-background-vignette:
+    radial-gradient(circle at 20% 12%, hsl(182 73% 31% / 0.18), transparent 34%),
+    radial-gradient(circle at 86% 18%, hsl(43 92% 50% / 0.14), transparent 30%),
+    linear-gradient(135deg, hsl(184 42% 96%) 0%, hsl(215 38% 98%) 45%, hsl(43 70% 96%) 100%);
+
   /* Home page related (using HSL format) */
   --home-loading-ring-track: hsl(var(--primary) / 0.2);
   --home-loading-ring-head: hsl(var(--primary));
@@ -366,6 +374,13 @@
   --bg-elevated: hsl(var(--elevated));
   --bg-hover: hsl(var(--hover));
 
+  --visual-background-default-image: url('/brand/background-dark.png');
+  --visual-background-overlay: hsl(228 35% 7%);
+  --visual-background-vignette:
+    radial-gradient(circle at 22% 14%, hsl(174 80% 47% / 0.18), transparent 34%),
+    radial-gradient(circle at 82% 20%, hsl(43 92% 62% / 0.14), transparent 30%),
+    linear-gradient(135deg, hsl(228 35% 7%) 0%, hsl(230 30% 10%) 48%, hsl(215 34% 9%) 100%);
+
   /* Dark theme design token color sources */
   --bg-subtle-raw: var(--foreground);
   --border-dim-raw: var(--foreground);
@@ -580,6 +595,48 @@
       linear-gradient(135deg, hsl(184 42% 96%) 0%, hsl(215 38% 98%) 38%, hsl(43 70% 96%) 100%);
     color: hsl(var(--foreground));
   }
+}
+
+.ruyi-visual-background {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--visual-background-vignette);
+}
+
+.ruyi-visual-background__image {
+  position: absolute;
+  inset: -24px;
+  background-image: var(--visual-background-default-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.03);
+  transition:
+    opacity 240ms ease,
+    filter 240ms ease,
+    background-image 240ms ease;
+  will-change: opacity, filter;
+}
+
+.ruyi-visual-background__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--visual-background-overlay), transparent 18%, transparent 82%, var(--visual-background-overlay)),
+    linear-gradient(180deg, var(--visual-background-overlay), transparent 28%, var(--visual-background-overlay));
+  transition: opacity 240ms ease;
+}
+
+.ruyi-background-preview {
+  background:
+    var(--visual-background-default-image),
+    var(--visual-background-vignette);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
 }
 
 @layer components {

@@ -256,11 +256,13 @@ describe('HomePage', () => {
 
     const dashboard = await screen.findByTestId('home-dashboard');
     expect(dashboard).toBeInTheDocument();
-    expect(dashboard.className).toContain('h-[calc(100vh-5rem)]');
-    expect(dashboard.className).toContain('lg:h-[calc(100vh-2rem)]');
+    expect(dashboard.className).toContain('h-full');
+    expect(dashboard.className).toContain('overflow-hidden');
+    expect(dashboard.className).toContain('min-w-0');
     expect(dashboard.firstElementChild?.className).toContain('min-h-0');
-    expect(dashboard.querySelector('.flex-1.flex.min-h-0.overflow-hidden')).toBeTruthy();
-    expect(screen.getByTestId('home-dashboard-scroll')).toBeInTheDocument();
+    expect(dashboard.querySelector('.w-72.shrink-0')).toBeTruthy();
+    expect(dashboard.querySelector('header')?.className).toContain('h-16');
+    expect(screen.getByTestId('home-dashboard-scroll')).toHaveClass('overflow-y-auto', 'overflow-x-hidden');
     expect(screen.getByPlaceholderText('输入股票代码或名称，如 600519、贵州茅台、AAPL')).toBeInTheDocument();
     expect(await screen.findByText('趋势维持强势')).toBeInTheDocument();
     expect(

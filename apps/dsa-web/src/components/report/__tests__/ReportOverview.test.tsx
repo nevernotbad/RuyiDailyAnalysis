@@ -19,6 +19,16 @@ const baseSummary = {
 };
 
 describe('ReportOverview', () => {
+  it('uses a wide-report grid with a fluid main area and 18rem indicator rail', () => {
+    const { container } = render(<ReportOverview meta={baseMeta} summary={baseSummary} />);
+
+    const classNames = Array.from(container.querySelectorAll('div'))
+      .map((element) => element.className.toString());
+
+    expect(classNames.some((className) => className.includes('xl:grid-cols-[minmax(0,1fr)_18rem]'))).toBe(true);
+    expect(classNames.some((className) => className.includes('min-w-0'))).toBe(true);
+  });
+
   it('renders final market phase and partial-bar labels from report metadata', () => {
     render(
       <ReportOverview

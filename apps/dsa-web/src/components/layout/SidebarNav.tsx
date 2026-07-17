@@ -96,12 +96,18 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ collapsed = false, onNav
     <div className="flex h-full flex-col">
       <div
         className={cn(
-          'flex items-center',
-          isRail ? 'mb-5 justify-start gap-2.5 pt-1' : 'mb-4 gap-2.5 px-1',
+          'flex min-w-0 items-center',
+          isRail ? 'mb-5 w-full justify-center pt-1' : 'mb-4 gap-2.5 px-1',
           collapsed ? 'justify-center' : ''
         )}
       >
-        <BrandMark compact={collapsed} size={isRail ? 'md' : 'md'} />
+        <BrandMark
+          compact={collapsed}
+          size={isRail ? 'sm' : 'md'}
+          layout={isRail ? 'stacked' : 'horizontal'}
+          subtitleClassName={isRail ? 'max-w-[6.5rem]' : undefined}
+          textClassName={isRail ? 'max-w-full text-[0.72rem]' : undefined}
+        />
       </div>
 
       <nav className="flex flex-1 flex-col gap-1.5" aria-label={t('layout.mainNav')}>

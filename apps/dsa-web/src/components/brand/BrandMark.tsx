@@ -4,6 +4,8 @@ import { cn } from '../../utils/cn';
 type BrandMarkProps = {
   compact?: boolean;
   size?: 'sm' | 'md' | 'lg';
+  layout?: 'horizontal' | 'stacked';
+  showSubtitle?: boolean;
   className?: string;
   textClassName?: string;
   subtitleClassName?: string;
@@ -34,14 +36,24 @@ export const BRAND_AUTHOR = '？无？';
 export const BrandMark: React.FC<BrandMarkProps> = ({
   compact = false,
   size = 'md',
+  layout = 'horizontal',
+  showSubtitle = true,
   className,
   textClassName,
   subtitleClassName,
 }) => {
   const styles = sizeMap[size];
+  const stacked = layout === 'stacked';
 
   return (
-    <div className={cn('flex min-w-0 items-center gap-3', compact ? 'justify-center' : '', className)}>
+    <div
+      className={cn(
+        'flex min-w-0 items-center',
+        stacked ? 'w-full flex-col justify-center gap-1.5 text-center' : 'gap-3',
+        compact ? 'justify-center' : '',
+        className
+      )}
+    >
       <img
         src="/brand/icon.svg"
         alt={compact ? BRAND_NAME_ZH : ''}
@@ -49,19 +61,29 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         className={cn(styles.icon, 'shrink-0 object-contain shadow-[0_12px_28px_var(--nav-brand-shadow)]')}
       />
       {!compact ? (
-        <div className="min-w-0">
-          <p className={cn('truncate font-semibold leading-tight text-foreground', styles.title, textClassName)}>
-            {BRAND_NAME_ZH}
-          </p>
+        <div className={cn('min-w-0', stacked ? 'w-full' : '')}>
           <p
             className={cn(
-              'truncate font-medium text-muted-text',
-              styles.subtitle,
-              subtitleClassName
+              'font-semibold leading-tight text-foreground',
+              stacked ? 'truncate text-center' : 'truncate',
+              styles.title,
+              textClassName
             )}
           >
-            {BRAND_NAME_EN}
+            {BRAND_NAME_ZH}
           </p>
+          {showSubtitle ? (
+            <p
+              className={cn(
+                'truncate font-medium text-muted-text',
+                stacked ? 'mx-auto max-w-full text-center' : '',
+                styles.subtitle,
+                subtitleClassName
+              )}
+            >
+              {BRAND_NAME_EN}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>

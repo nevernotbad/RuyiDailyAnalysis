@@ -245,7 +245,7 @@ export const ReportOverview: React.FC<ReportOverviewProps> = ({
   return (
     <div className="space-y-5">
       {/* 主信息区 - 两列布局 */}
-      <div className="grid grid-cols-1 items-start gap-5 2xl:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)]">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_18rem]">
         {/* 左侧：股票信息与结论 */}
         <div className="min-w-0 space-y-5">
           {/* 股票头部 */}
@@ -366,7 +366,7 @@ export const ReportOverview: React.FC<ReportOverviewProps> = ({
         </div>
 
         {/* 右侧：情绪指标 / 自选操作 */}
-        <div className="grid min-w-0 gap-4 sm:grid-cols-2 2xl:flex 2xl:flex-col">
+        <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:flex xl:flex-col">
           {watchlist && meta.reportType !== 'market_review' && (
             <Card variant="bordered" padding="sm" className="home-panel-card">
               <div className="text-center space-y-3">
@@ -387,7 +387,7 @@ export const ReportOverview: React.FC<ReportOverviewProps> = ({
               </div>
             </Card>
           )}
-          <Card variant="bordered" padding="md" className="home-panel-card home-rail-card !overflow-visible sm:col-span-2 2xl:col-span-1">
+          <Card variant="bordered" padding="md" className="home-panel-card home-rail-card !overflow-visible sm:col-span-2 xl:col-span-1">
             <div className="text-center">
               <h3 className="mb-4 text-sm font-medium text-foreground">{text.marketSentiment}</h3>
               <ScoreGauge score={summary.sentimentScore} size="md" language={reportLanguage} />

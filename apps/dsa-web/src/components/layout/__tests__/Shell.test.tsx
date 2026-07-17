@@ -35,6 +35,25 @@ beforeAll(() => {
 });
 
 describe('Shell', () => {
+  it('uses a viewport-locked shell with a 136px desktop navigation slot', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <ThemeProvider>
+          <Shell>
+            <div>page content</div>
+          </Shell>
+        </ThemeProvider>
+      </MemoryRouter>
+    );
+
+    const main = screen.getByRole('main');
+    const shellRoot = main.parentElement?.parentElement;
+
+    expect(shellRoot).toHaveClass('h-dvh', 'w-full', 'overflow-hidden');
+    expect(screen.getByLabelText('桌面侧边导航')).toHaveClass('w-[136px]', 'h-full', 'overflow-visible');
+    expect(main).toHaveClass('overflow-y-auto', 'overflow-x-hidden', 'min-w-0', 'min-h-0');
+  });
+
   it.skip('renders navigation, theme toggle and completion badge', () => {
     render(
       <MemoryRouter initialEntries={['/chat']}>

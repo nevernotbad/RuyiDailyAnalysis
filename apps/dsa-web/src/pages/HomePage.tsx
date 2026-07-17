@@ -1267,12 +1267,12 @@ const HomePage: React.FC = () => {
   return (
     <div
       data-testid="home-dashboard"
-      className="flex h-[calc(100vh-5rem)] w-full flex-col overflow-hidden md:flex-row sm:h-[calc(100vh-5.5rem)] lg:h-[calc(100vh-2rem)]"
+      className="flex h-full w-full min-w-0 flex-col overflow-hidden"
     >
       <div className="flex min-h-0 min-w-0 w-full max-w-none flex-1 flex-col">
-        <header className="relative z-30 flex min-w-0 flex-shrink-0 items-center overflow-visible px-3 py-3 md:px-4 md:py-4">
-          <div className="flex min-w-0 flex-1 flex-col gap-3 2xl:flex-row 2xl:items-center">
-            <div className="flex min-w-0 flex-wrap items-center gap-2.5 2xl:flex-[1_1_32rem]">
+        <header className="relative z-30 flex h-16 min-w-0 flex-shrink-0 items-center overflow-visible px-3 md:px-4">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <button
                 onClick={() => setSidebarOpen(true)}
                 className="md:hidden -ml-1 flex-shrink-0 rounded-lg p-1.5 text-secondary-text transition-colors hover:bg-hover hover:text-foreground"
@@ -1282,7 +1282,7 @@ const HomePage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
-              <div className="relative min-w-[min(18rem,100%)] flex-[1_1_28rem]">
+              <div className="relative min-w-0 flex-1">
                 <StockAutocomplete
                   value={query}
                   onChange={setQuery}
@@ -1347,7 +1347,7 @@ const HomePage: React.FC = () => {
                 </div>
               ) : null}
             </div>
-            <div className="flex min-w-0 flex-shrink-0 flex-wrap items-center gap-2.5 2xl:justify-end">
+            <div className="flex min-w-0 flex-shrink-0 items-center gap-2.5">
               <label className="flex h-10 flex-shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-subtle bg-surface/60 px-3 text-xs text-secondary-text select-none transition-colors hover:border-subtle-hover hover:text-foreground">
                 <input
                   type="checkbox"
@@ -1447,8 +1447,8 @@ const HomePage: React.FC = () => {
           </div>
         ) : null}
 
-        <div className="flex-1 flex min-h-0 overflow-hidden">
-          <div className="hidden min-h-0 w-[18rem] shrink-0 flex-col overflow-hidden pl-4 pb-4 md:flex 2xl:w-[20rem]">
+        <div className="flex min-h-0 flex-1 overflow-hidden">
+          <div className="hidden min-h-0 w-72 shrink-0 flex-col overflow-hidden px-3 pb-3 md:flex">
             {sidebarContent}
           </div>
 
@@ -1467,7 +1467,7 @@ const HomePage: React.FC = () => {
           <section
             ref={dashboardScrollRef}
             data-testid="home-dashboard-scroll"
-            className="flex-1 min-w-0 min-h-0 overflow-x-hidden overflow-y-auto px-3 pb-4 md:px-5 touch-pan-y"
+            className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-3 pb-4 md:px-5 touch-pan-y"
           >
             {marketReviewNotice ? (
               <div className="mb-3">
@@ -1511,7 +1511,7 @@ const HomePage: React.FC = () => {
                 <DashboardStateBlock title={t('home.loadingReport')} loading />
               </div>
             ) : !marketReviewReport && selectedReport ? (
-              <div className={isHistoryTrendOpen ? 'w-full max-w-[1500px] space-y-4 pb-8' : 'w-full max-w-[1380px] space-y-4 pb-8'}>
+              <div className="w-full min-w-0 space-y-4 pb-8">
                 <div className="flex flex-wrap items-center justify-start gap-2 xl:justify-end">
                   {!isMarketReviewHistoryReport ? (
                     <>
