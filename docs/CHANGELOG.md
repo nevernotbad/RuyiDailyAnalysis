@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- [文档] 重写项目 README，补充品牌化项目定位、真实界面截图、快速开始和二开重点。
 - [新功能] Web 新增本地界面质感设置，可切换强调色、字体风格、界面字号、卡片色彩强度和玻璃模糊效果。
 - [测试] 新增 Web 全页面 Playwright 验收：统一检查路由、核心元素、控制台、页面异常与失败 API，并在通过后输出脱敏截图及 JSON 报告
 - [改进] 页面预览脚本与自动化验收共用同一份页面清单，避免新增页面后测试和截图路由漂移
