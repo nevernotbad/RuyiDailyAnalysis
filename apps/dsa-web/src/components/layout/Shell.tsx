@@ -8,6 +8,7 @@ import { cn } from '../../utils/cn';
 import { ThemeToggle } from '../theme/ThemeToggle';
 import { UiLanguageToggle } from '../i18n/UiLanguageToggle';
 import { useUiLanguage } from '../../contexts/UiLanguageContext';
+import { VisualAppearanceLayer } from '../visual/VisualAppearanceLayer';
 import { VisualBackgroundLayer } from '../visual/VisualBackgroundLayer';
 
 type ShellProps = {
@@ -37,7 +38,8 @@ export const Shell: React.FC<ShellProps> = ({ children }) => {
   }, [mobileOpen]);
 
   return (
-    <div className="relative isolate h-dvh w-full overflow-hidden bg-background text-foreground">
+    <div className="ruyi-visual-surface relative isolate h-dvh w-full overflow-hidden bg-background text-foreground">
+      <VisualAppearanceLayer />
       <VisualBackgroundLayer />
       <div className="pointer-events-none fixed inset-x-0 top-3 z-40 flex items-start justify-between px-3 lg:hidden">
         <button

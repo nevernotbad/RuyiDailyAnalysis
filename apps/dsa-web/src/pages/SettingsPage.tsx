@@ -25,6 +25,7 @@ import {
 import { WEB_BUILD_INFO } from '../utils/constants';
 import { parseStockListValue } from '../utils/stockList';
 import { getCategoryDescription, getCategoryTitle } from '../utils/systemConfigI18n';
+import { AppearanceSettingsCard } from '../components/visual/AppearanceSettingsCard';
 import { BackgroundSettingsCard } from '../components/visual/BackgroundSettingsCard';
 import type {
   ConfigValidationIssue,
@@ -1487,6 +1488,10 @@ const SettingsPage: React.FC = () => {
 
       <div className="mb-4">
         <BackgroundSettingsCard />
+      </div>
+
+      <div className="mb-4">
+        <AppearanceSettingsCard />
       </div>
 
       {isLoading ? (
